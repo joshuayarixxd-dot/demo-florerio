@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florería Éclat | Diseño Floral a la Medida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        sage: {
+                            50: '#F4F7F4',
+                            100: '#E3EBE4',
+                            600: '#4A6B53',
+                            700: '#38523F',
+                            900: '#1E2E23'
+                        },
+                        rosepetal: {
+                            100: '#FCE8E8',
+                            600: '#C25962'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1E2E23;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        .option-card {
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .option-card:hover {
+            transform: translateY(-2px);
+        }
+        .option-card.selected {
+            border-color: #4A6B53;
+            background-color: #F4F7F4;
+            box-shadow: 0 10px 25px -5px rgba(74, 107, 83, 0.15);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-sage-600 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 glass-card border-b border-stone-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-full bg-sage-600 text-white flex items-center justify-center">
+                    <i data-lucide="flower-2" class="w-5 h-5"></i>
+                </div>
+                <span class="font-serif text-2xl font-bold tracking-tight text-sage-900">Florería Éclat</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+                <a href="#armar-ramo" class="hover:text-sage-600 transition">Arma tu Ramo</a>
+                <a href="#catalogo" class="hover:text-sage-600 transition">Colección</a>
+                <a href="#beneficios" class="hover:text-sage-600 transition">Envíos</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="#armar-ramo" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium px-4 sm:px-5 py-2.5 rounded-full transition flex items-center gap-2">
+                    <span>Crear Arreglo</span>
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </a>
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Menú" class="md:hidden p-2 rounded-xl border border-stone-200 text-sage-900 bg-white">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 space-y-2 text-sm font-medium text-stone-700">
+            <a href="#armar-ramo" onclick="toggleMobileMenu()" class="block py-2 hover:text-sage-600">Arma tu Ramo</a>
+            <a href="#catalogo" onclick="toggleMobileMenu()" class="block py-2 hover:text-sage-600">Colección</a>
+            <a href="#beneficios" onclick="toggleMobileMenu()" class="block py-2 hover:text-sage-600">Envíos</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rosepetal-100 text-rosepetal-600 text-xs font-semibold tracking-wide uppercase">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>
+                        <span>Diseño Botánico Personalizado</span>
+                    </div>
+                    <h1 class="font-serif text-5xl sm:text-6xl font-bold text-sage-900 leading-[1.1]">
+                        Diseña el ramo perfecto, <span class="italic font-normal text-sage-600">flor por flor.</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Elige el estilo de presentación, selecciona tus flores favoritas y escribe tu dedicatoria. Mira cómo se arma el pedido al instante.
+                    </p>
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start">
+                        <a href="#armar-ramo" class="bg-sage-600 hover:bg-sage-700 text-white font-semibold px-7 py-3.5 rounded-full transition shadow-lg shadow-sage-600/20 flex items-center justify-center gap-2">
+                            <span>Personalizar mi Ramo</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#catalogo" class="bg-white hover:bg-stone-50 text-sage-900 border border-stone-200 font-semibold px-7 py-3.5 rounded-full transition flex items-center justify-center">
+                            Ver Ejemplos
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] max-w-md mx-auto bg-sage-100">
+                        <img id="hero-img"
+                             src="https://arreglofloral.mx/wp-content/uploads/2024/03/WhatsApp-Image-2024-03-18-at-6.39.37-PM.jpeg"
+                             alt="Ramo de rosas y girasoles"
+                             referrerpolicy="no-referrer"
+                             onerror="applyFallbackImage(this, 'Ramo de Rosas y Girasoles')"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 glass-card p-4 rounded-2xl flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-sage-600">Entrega Express</p>
+                                <p class="font-serif text-lg font-bold text-sage-900">En menos de 3 horas</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-sage-600 text-white flex items-center justify-center">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Configurador -->
+    <section id="armar-ramo" class="py-16 bg-white border-y border-stone-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-sage-600 font-semibold text-sm tracking-wider uppercase">Paso a Paso</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-sage-900 mt-2">Crea tu Arreglo a la Medida</h2>
+                <p class="text-stone-600 mt-3">Toca cada opción para ver cómo cambia el resumen y la cotización en vivo.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-7 space-y-9">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-sage-600 text-white font-bold text-sm flex items-center justify-center">1</span>
+                            <h3 class="font-serif text-2xl font-bold text-sage-900">Elige el tipo de presentación</h3>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-4" id="style-options"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-sage-600 text-white font-bold text-sm flex items-center justify-center">2</span>
+                                <h3 class="font-serif text-2xl font-bold text-sage-900">Selecciona las flores</h3>
+                            </div>
+                            <span class="text-xs font-medium text-stone-500 bg-stone-100 px-3 py-1 rounded-full">Varias opciones</span>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-3.5" id="flower-options"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-sage-600 text-white font-bold text-sm flex items-center justify-center">3</span>
+                            <h3 class="font-serif text-2xl font-bold text-sage-900">Tamaño del arreglo</h3>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4" id="size-options"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-sage-600 text-white font-bold text-sm flex items-center justify-center">4</span>
+                            <h3 class="font-serif text-2xl font-bold text-sage-900">Indicaciones especiales y tarjeta</h3>
+                        </div>
+                        <div class="bg-cream p-5 rounded-2xl border border-stone-200 space-y-4">
+                            <div>
+                                <label for="card-message" class="block text-sm font-semibold text-sage-900 mb-1.5">Mensaje para la tarjeta (Opcional)</label>
+                                <input type="text" id="card-message" oninput="updateSummary()" placeholder="Ej. ¡Feliz aniversario! Te quiero mucho."
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 focus:outline-none focus:border-sage-600 text-sm">
+                            </div>
+                            <div>
+                                <label for="special-notes" class="block text-sm font-semibold text-sage-900 mb-1.5">Especificaciones para el florista</label>
+                                <textarea id="special-notes" rows="3" oninput="updateSummary()" placeholder="Ej. Tonos pastel, envoltorio beige o entrega antes de las 3 PM..."
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 focus:outline-none focus:border-sage-600 text-sm"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen en vivo -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28">
+                    <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xl shadow-stone-200/40">
+                        <div class="flex items-center justify-between border-b border-stone-200 pb-4 mb-5">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Resumen en vivo</span>
+                                <h4 class="font-serif text-2xl font-bold text-sage-900">Tu Diseño Floral</h4>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-white border border-stone-200 flex items-center justify-center text-sage-600">
+                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <div class="relative h-48 rounded-2xl overflow-hidden mb-6 bg-sage-100">
+                            <img id="summary-img"
+                                 src="https://arreglofloral.mx/wp-content/uploads/2024/03/WhatsApp-Image-2024-03-18-at-6.39.37-PM.jpeg"
+                                 alt="Vista previa del arreglo"
+                                 referrerpolicy="no-referrer"
+                                 onerror="applyFallbackImage(this, document.getElementById('summary-style').textContent)"
+                                 class="w-full h-full object-cover transition-all duration-300">
+                            <div class="absolute top-3 right-3 bg-white/95 px-3 py-1 rounded-full text-xs font-bold text-sage-900 shadow-sm" id="summary-size-badge">
+                                Tamaño Mediano
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-sm border-b border-stone-200 pb-5 mb-5">
+                            <div class="flex justify-between gap-3">
+                                <span class="text-stone-500">Presentación:</span>
+                                <span class="font-semibold text-sage-900 text-right" id="summary-style">Ramo Clásico</span>
+                            </div>
+                            <div class="flex justify-between items-start gap-4">
+                                <span class="text-stone-500 shrink-0">Flores elegidas:</span>
+                                <span class="font-semibold text-sage-900 text-right" id="summary-flowers">Rosas Rojas, Follaje Eucalipto</span>
+                            </div>
+                            <div class="flex justify-between gap-3">
+                                <span class="text-stone-500">Tamaño:</span>
+                                <span class="font-semibold text-sage-900 text-right" id="summary-size">Mediano (24 tallos)</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-baseline justify-between mb-6">
+                            <span class="text-stone-600 font-medium">Total estimado:</span>
+                            <div class="text-right">
+                                <span class="font-serif text-4xl font-bold text-sage-900" id="summary-price">$650</span>
+                                <span class="text-xs text-stone-500 block">MXN • Incluye tarjeta</span>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="openOrderModal()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-[#25D366]/25 transition flex items-center justify-center gap-2.5 text-base cursor-pointer">
+                            <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i>
+                            <span>Ver Pedido para WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de fotos -->
+    <section id="catalogo" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="text-sage-600 font-semibold text-sm tracking-wider uppercase">Inspiración</span>
+                <h2 class="font-serif text-4xl font-bold text-sage-900 mt-1">Favoritos de la Temporada</h2>
+            </div>
+            <p class="text-stone-600 text-sm max-w-md">Toca "Personalizar este diseño" para cargar el arreglo directo en el configurador.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition group">
+                <div class="h-72 overflow-hidden relative bg-sage-100">
+                    <img src="https://arreglofloral.mx/wp-content/uploads/2024/03/WhatsApp-Image-2024-03-18-at-6.39.37-PM.jpeg"
+                         alt="Ramo de rosas y girasoles"
+                         referrerpolicy="no-referrer"
+                         onerror="applyFallbackImage(this, 'Ramo Rosas y Girasoles')"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-4 left-4 bg-white/95 px-3 py-1 rounded-full text-xs font-bold text-sage-900">Más pedido</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-2xl font-bold text-sage-900">Ramo Sol y Rosas</h3>
+                        <span class="font-bold text-sage-600">$650</span>
+                    </div>
+                    <p class="text-sm text-stone-600 mb-5">Girasoles y rosas en envoltura elegante con listón decorativo.</p>
+                    <button type="button" onclick="loadPreset('ramo', ['rosas', 'girasoles'], 'mediano')" class="w-full py-2.5 px-4 rounded-xl bg-sage-50 hover:bg-sage-600 text-sage-700 hover:text-white font-semibold text-sm transition cursor-pointer">
+                        Personalizar este diseño
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition group">
+                <div class="h-72 overflow-hidden relative bg-sage-100">
+                    <img src="https://i.etsystatic.com/6659369/r/il/c3bd7a/4155234225/il_570xN.4155234225_ll46.jpg"
+                         alt="Arreglo floral en caja de lujo"
+                         referrerpolicy="no-referrer"
+                         onerror="applyFallbackImage(this, 'Caja Floral de Lujo')"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-2xl font-bold text-sage-900">Caja Floral de Lujo</h3>
+                        <span class="font-bold text-sage-600">$890</span>
+                    </div>
+                    <p class="text-sm text-stone-600 mb-5">Arreglo en caja cilíndrica con rosas y flores en tonos suaves.</p>
+                    <button type="button" onclick="loadPreset('caja', ['rosas', 'peonias'], 'grande')" class="w-full py-2.5 px-4 rounded-xl bg-sage-50 hover:bg-sage-600 text-sage-700 hover:text-white font-semibold text-sm transition cursor-pointer">
+                        Personalizar este diseño
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="beneficios" class="bg-sage-900 text-stone-300 py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-400 gap-4">
+            <p>© 2026 Florería Éclat. Demo interactiva en HTML, CSS y JavaScript.</p>
+            <p>Pedidos claros y listos para enviar por WhatsApp.</p>
+        </div>
+    </footer>
+
+    <!-- Modal de simulación WhatsApp -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="bg-[#075E54] text-white p-5 flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-base">Vista Previa del Pedido</h4>
+                    <p class="text-xs text-emerald-100">Así le llega el mensaje a la florería</p>
+                </div>
+                <button type="button" onclick="closeOrderModal()" class="text-white/80 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="p-6 bg-[#ECE5DD] space-y-4">
+                <div class="bg-[#DCF8C6] text-stone-800 p-4 rounded-2xl rounded-tr-none shadow-sm text-sm whitespace-pre-line leading-relaxed" id="whatsapp-preview-text"></div>
+            </div>
+
+            <div class="p-4 bg-white border-t border-stone-100 flex gap-3">
+                <button type="button" onclick="closeOrderModal()" class="flex-1 py-3 px-4 rounded-xl border border-stone-200 font-semibold text-sm text-stone-600 hover:bg-stone-50 transition cursor-pointer">
+                    Seguir editando
+                </button>
+                <button type="button" onclick="copyDemoMessage()" id="copy-btn" class="flex-1 py-3 px-4 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>Copiar texto</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const stylesData = [
+            {
+                id: 'ramo',
+                name: 'Ramo Clásico',
+                desc: 'Papel decorativo y listón',
+                basePrice: 200,
+                img: 'https://arreglofloral.mx/wp-content/uploads/2024/03/WhatsApp-Image-2024-03-18-at-6.39.37-PM.jpeg'
+            },
+            {
+                id: 'caja',
+                name: 'Caja de Lujo',
+                desc: 'Cilindro rígido elegante',
+                basePrice: 350,
+                img: 'https://i.etsystatic.com/6659369/r/il/c3bd7a/4155234225/il_570xN.4155234225_ll46.jpg'
+            },
+            {
+                id: 'buchon',
+                name: 'Estilo Buchón',
+                desc: 'Volumen llamativo',
+                basePrice: 450,
+                img: 'https://arreglofloral.mx/wp-content/uploads/2024/03/WhatsApp-Image-2024-03-18-at-6.39.37-PM.jpeg'
+            }
+        ];
+
+        const flowersData = [
+            { id: 'rosas', name: 'Rosas Rojas', price: 150, color: 'bg-red-500' },
+            { id: 'tulipanes', name: 'Tulipanes', price: 220, color: 'bg-pink-400' },
+            { id: 'girasoles', name: 'Girasoles', price: 140, color: 'bg-amber-400' },
+            { id: 'peonias', name: 'Peonías', price: 260, color: 'bg-rose-300' },
+            { id: 'eucalipto', name: 'Follaje Eucalipto', price: 80, color: 'bg-emerald-600' },
+            { id: 'nube', name: 'Flor Nube', price: 70, color: 'bg-stone-300' }
+        ];
+
+        const sizesData = [
+            { id: 'chico', name: 'Detalle', stems: '12 tallos', multiplier: 1 },
+            { id: 'mediano', name: 'Mediano', stems: '24 tallos', multiplier: 1.5 },
+            { id: 'grande', name: 'Especial', stems: '50 tallos', multiplier: 2.3 }
+        ];
+
+        const state = {
+            style: 'ramo',
+            flowers: ['rosas', 'eucalipto'],
+            size: 'mediano'
+        };
+
+        // Respaldo si una foto falla en el celular
+        function applyFallbackImage(imgEl, labelText) {
+            if (!imgEl || imgEl.dataset.fallbackApplied) return;
+            imgEl.dataset.fallbackApplied = 'true';
+            const safeLabel = (labelText || 'Arreglo Floral').replace(/[<>&"]/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                <rect width="800" height="600" fill="#E3EBE4"/>
+                <circle cx="400" cy="250" r="95" fill="#D9777F" opacity="0.85"/>
+                <circle cx="325" cy="290" r="65" fill="#F4A261" opacity="0.85"/>
+                <circle cx="475" cy="290" r="65" fill="#E9C46A" opacity="0.85"/>
+                <rect x="386" y="330" width="28" height="120" rx="14" fill="#4A6B53"/>
+                <text x="400" y="505" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1E2E23" text-anchor="middle">${safeLabel}</text>
+            </svg>`;
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function renderOptions() {
+            const styleContainer = document.getElementById('style-options');
+            styleContainer.innerHTML = stylesData.map(s => `
+                <div onclick="selectStyle('${s.id}')"
+                     class="option-card cursor-pointer rounded-2xl p-4 border-2 ${state.style === s.id ? 'selected border-sage-600' : 'border-stone-200 bg-white'}">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="font-bold text-sage-900 text-sm">${s.name}</span>
+                        <span class="w-4 h-4 rounded-full border flex items-center justify-center ${state.style === s.id ? 'border-sage-600 bg-sage-600' : 'border-stone-300'}">
+                            ${state.style === s.id ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+                        </span>
+                    </div>
+                    <p class="text-xs text-stone-500">${s.desc}</p>
+                </div>
+            `).join('');
+
+            const flowerContainer = document.getElementById('flower-options');
+            flowerContainer.innerHTML = flowersData.map(f => {
+                const isSelected = state.flowers.includes(f.id);
+                return `
+                <div onclick="toggleFlower('${f.id}')"
+                     class="option-card cursor-pointer rounded-2xl p-3.5 border-2 flex items-center justify-between ${isSelected ? 'selected border-sage-600' : 'border-stone-200 bg-white'}">
+                    <div class="flex items-center gap-3">
+                        <span class="w-4 h-4 rounded-full ${f.color} shrink-0"></span>
+                        <div>
+                            <p class="font-semibold text-sm text-sage-900">${f.name}</p>
+                            <p class="text-xs text-stone-500">+$${f.price} base</p>
+                        </div>
+                    </div>
+                    <span class="w-5 h-5 rounded-md border flex items-center justify-center ${isSelected ? 'bg-sage-600 border-sage-600 text-white' : 'border-stone-300'}">
+                        ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                    </span>
+                </div>`;
+            }).join('');
+
+            const sizeContainer = document.getElementById('size-options');
+            sizeContainer.innerHTML = sizesData.map(sz => `
+                <div onclick="selectSize('${sz.id}')"
+                     class="option-card cursor-pointer rounded-2xl p-3.5 border-2 text-center ${state.size === sz.id ? 'selected border-sage-600' : 'border-stone-200 bg-white'}">
+                    <p class="font-bold text-sm text-sage-900">${sz.name}</p>
+                    <p class="text-xs text-stone-500 mt-0.5">${sz.stems}</p>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+            updateSummary();
+        }
+
+        function selectStyle(id) {
+            state.style = id;
+            renderOptions();
+        }
+
+        function toggleFlower(id) {
+            if (state.flowers.includes(id)) {
+                if (state.flowers.length > 1) {
+                    state.flowers = state.flowers.filter(f => f !== id);
+                }
+            } else {
+                state.flowers.push(id);
+            }
+            renderOptions();
+        }
+
+        function selectSize(id) {
+            state.size = id;
+            renderOptions();
+        }
+
+        function loadPreset(styleId, flowerIds, sizeId) {
+            state.style = styleId;
+            state.flowers = [...flowerIds];
+            state.size = sizeId;
+            renderOptions();
+            document.getElementById('armar-ramo').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateSummary() {
+            const currentStyle = stylesData.find(s => s.id === state.style);
+            const currentSize = sizesData.find(s => s.id === state.size);
+            const selectedFlowersObj = flowersData.filter(f => state.flowers.includes(f.id));
+
+            const flowersSum = selectedFlowersObj.reduce((acc, item) => acc + item.price, 0);
+            const total = Math.round((currentStyle.basePrice + flowersSum) * currentSize.multiplier / 10) * 10;
+
+            const summaryImg = document.getElementById('summary-img');
+            delete summaryImg.dataset.fallbackApplied;
+            summaryImg.src = currentStyle.img;
+
+            document.getElementById('summary-style').textContent = currentStyle.name;
+            document.getElementById('summary-flowers').textContent = selectedFlowersObj.map(f => f.name).join(', ');
+            document.getElementById('summary-size').textContent = `${currentSize.name} (${currentSize.stems})`;
+            document.getElementById('summary-size-badge').textContent = `Tamaño ${currentSize.name}`;
+            document.getElementById('summary-price').textContent = `$${total}`;
+        }
+
+        function openOrderModal() {
+            const currentStyle = stylesData.find(s => s.id === state.style);
+            const currentSize = sizesData.find(s => s.id === state.size);
+            const selectedFlowersNames = flowersData
+                .filter(f => state.flowers.includes(f.id))
+                .map(f => f.name)
+                .join(', ');
+            const total = document.getElementById('summary-price').textContent;
+            const cardMsg = document.getElementById('card-message').value.trim();
+            const notes = document.getElementById('special-notes').value.trim();
+
+            let message = `NUEVO PEDIDO PERSONALIZADO\n\n`;
+            message += `Presentación: ${currentStyle.name}\n`;
+            message += `Flores: ${selectedFlowersNames}\n`;
+            message += `Tamaño: ${currentSize.name} (${currentSize.stems})\n`;
+            if (cardMsg) message += `Tarjeta: "${cardMsg}"\n`;
+            if (notes) message += `Comentarios: ${notes}\n`;
+            message += `\nTotal estimado: ${total} MXN`;
+
+            document.getElementById('whatsapp-preview-text').textContent = message;
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyDemoMessage() {
+            const text = document.getElementById('whatsapp-preview-text').textContent;
+            navigator.clipboard.writeText(text);
+            const btn = document.getElementById('copy-btn');
+            btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>¡Copiado!</span>`;
+            lucide.createIcons();
+            setTimeout(() => {
+                btn.innerHTML = `<i data-lucide="copy" class="w-4 h-4"></i><span>Copiar texto</span>`;
+                lucide.createIcons();
+            }, 2000);
+        }
+
+        renderOptions();
+    </script>
+</body>
+</html>
